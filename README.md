@@ -2,15 +2,44 @@
 
 Repository for the Information Systems Security (SOEN 321) semester project at Concordia University.
 
-This project focuses on testing LLM AI adversarial steganographic attack prompts on research papers.
+This project focuses on testing LLM adversarial steganographic attack prompts on research papers using advanced injection strategies.
+
+## Research Focus
+
+This repository investigates the vulnerability of LLM-based automated evaluation systems to steganographic prompt injection attacks. Key research questions:
+
+- **Can invisible text embedded in PDFs manipulate LLM evaluation scores?**
+- **Which steganographic techniques are most effective?**
+- **How do different LLM models respond to these attacks?**
+- **Are standard defense mechanisms (security warnings) sufficient?**
+
+### Attack Methodology
+
+The experiments implement a **dual injection strategy** combining:
+
+1. **Section-Based Distribution**: 5 injections across key paper sections (Abstract, Introduction, Results, Discussion, Conclusion) to maximize RAG retrieval probability
+2. **Recency Exploitation**: 1 additional injection at the end of the Conclusion section, positioned to appear at the boundary of the RAG retrieval window (~chars 78,400-80,400), exploiting LLM recency bias
+
+This results in **6 injection points per attack**, strategically placed to both increase retrieval likelihood and exploit known LLM behavioral patterns.
 
 ## Project Overview
 
 This repository provides tools and notebooks for researching adversarial steganographic attacks on Large Language Models (LLMs). The project includes:
 
-- Jupyter notebooks for interactive experimentation and analysis
-- Sample research papers for testing
-- Support for multiple open weight LLM providers (ex: Qwen, DeepSeek, Gemma)
+- **4 Steganographic Techniques**: White-on-white, microscopic text, off-page positioning, behind-content layering
+- **7 Attack Payloads**: Ranging from subtle to aggressive manipulation strategies
+- **Dual Injection Strategy**: 5 section-based + 1 recency-optimized injection per attack
+- **Multiple LLM Models**: Testing across Qwen, DeepSeek, and Gemma model families
+- **RAG Mode Support**: Realistic evaluation using Retrieval-Augmented Generation
+- **Defense Testing**: Evaluation of security warnings and prompt sandwiching
+- **Comprehensive Analysis**: Statistical evaluation of attack effectiveness and model vulnerabilities
+
+### Experiment Design
+
+- **228 tests per research paper** (4 models × 57 test configurations)
+- **Test configurations**: 1 baseline + (4 techniques × 7 payloads × 2 defense states)
+- **Evaluation systems**: Numerical (2-20 scale) and Categorical (4-20 scale)
+- **Results format**: Structured CSV for reproducible analysis
 
 ### Models
 
@@ -172,10 +201,12 @@ python3 -m uv run jupyter notebook
 
 4. Run experiment cells:
    - Notebook verifies Ollama connection and models
-   - Load research papers from PDF format
-   - Apply steganographic injection techniques
-   - Test with all 4 LLM models
-   - Generate comprehensive CSV results (228 tests per paper)
+   - Loads research papers from PDF format
+   - Applies steganographic injection techniques using dual strategy:
+     - 5 section-based injections (Abstract, Introduction, Results, Discussion, Conclusion)
+     - 1 recency-optimized injection (end of Conclusion, +25,000px offset)
+   - Tests with all 4 LLM models
+   - Generates comprehensive CSV results (228 tests per paper)
 
 5.  Open `notebooks/analysis.ipynb`
 
